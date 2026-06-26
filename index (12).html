@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СОЛОМОН — ЕБНУТЫЙ ЗООФИЛ Т-1000</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Orbitron', sans-serif;
+            min-height: 100vh;
+            background: #0d0a1a;
+            color: #f0e0ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            background-image:
+                radial-gradient(circle at 30% 20%, rgba(255, 80, 200, 0.15), transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(100, 50, 255, 0.15), transparent 50%),
+                linear-gradient(145deg, #0d0a1a 0%, #1a0f2a 100%);
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(255, 100, 200, 0.02) 0px, rgba(255, 100, 200, 0.02) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .rainbow-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #0088ff, #8800ff, #ff0088);
+            z-index: 999;
+            animation: rainbowMove 3s linear infinite;
+            background-size: 300% 100%;
+        }
+        @keyframes rainbowMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 300% 0%; }
+        }
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(13, 10, 26, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 100, 200, 0.20);
+            border-radius: 28px;
+            padding: 32px 28px;
+            box-shadow: 0 0 100px rgba(255, 80, 200, 0.08), inset 0 0 60px rgba(255, 80, 200, 0.02);
+            text-align: center;
+            max-height: 95vh;
+            overflow-y: auto;
+            margin-top: 6px;
+            position: relative;
+        }
+        .container::-webkit-scrollbar {
+            width: 3px;
+        }
+        .container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .container::-webkit-scrollbar-thumb {
+            background: #ff66cc;
+            border-radius: 10px;
+        }
+        .furry-left, .furry-right {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 4rem;
+            filter: drop-shadow(0 0 30px #ff66cc);
+            opacity: 0.4;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+        .furry-left {
+            left: 10px;
+        }
+        .furry-right {
+            right: 10px;
+        }
+        .logo {
+            font-size: 3.2rem;
+            filter: drop-shadow(0 0 40px #ff66cc);
+            letter-spacing: 6px;
+            margin-bottom: 4px;
+        }
+        .pride-flag {
+            font-size: 2.8rem;
+            letter-spacing: 8px;
+            filter: drop-shadow(0 0 30px #ff66cc);
+            margin-bottom: 4px;
+        }
+        h1 {
+            font-size: 2.6rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: #ff66cc;
+            text-shadow: 0 0 40px #ff66cc, 0 0 100px #aa44aa;
+            margin: 2px 0;
+            font-weight: 900;
+        }
+        .subtitle {
+            font-size: 0.7rem;
+            color: #cc88dd;
+            l
+
+
+etter-spacing: 6px;
+            text-shadow: 0 0 20px #ff66cc;
+            margin-bottom: 22px;
+        }
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+        .neon-btn {
+            background: transparent;
+            border: 2px solid #ff66cc;
+            color: #ff66cc;
+            padding: 12px 22px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.25s ease;
+            border-radius: 40px;
+            background: rgba(255, 102, 204, 0.05);
+            box-shadow: 0 0 20px transparent;
+            flex: 1 0 auto;
+            max-width: 180px;
+            font-weight: 700;
+        }
+        .neon-btn:hover {
+            background: #ff66cc;
+            color: #0d0a1a;
+            box-shadow: 0 0 50px #ff66cc;
+            transform: scale(1.05);
+        }
+        .page {
+            display: none;
+            margin-top: 14px;
+            padding: 16px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 102, 204, 0.08);
+            text-align: left;
+            max-height: 58vh;
+            overflow-y: auto;
+        }
+        .page.active {
+            display: block;
+        }
+        .page h2 {
+            color: #ff66cc;
+            text-shadow: 0 0 30px #ff66cc;
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+        }
+        .card {
+            border: 1px solid rgba(255, 102, 204, 0.15);
+            border-radius: 14px;
+            padding: 16px 18px;
+            background: rgba(255, 102, 204, 0.03);
+            transition: 0.2s;
+            margin-bottom: 14px;
+        }
+        .card:hover {
+            border-color: #ff66cc;
+            box-shadow: 0 0 30px rgba(255, 102, 204, 0.08);
+        }
+        .card h3 {
+            color: #ff88dd;
+            font-size: 1rem;
+            margin-bottom: 4px;
+            letter-spacing: 2px;
+        }
+        .card p {
+            font-size: 0.7rem;
+            color: #ccbbdd;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+            margin: 2px 0;
+        }
+        .role-glow {
+            color: #ff66cc;
+            text-shadow: 0 0 20px #ff66cc;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 10px 32px;
+            border: 2px solid #ff66cc;
+            color: #ff66cc;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            background: transparent;
+            font-weight: 700;
+        }
+        .back-btn:hover {
+            background: #ff66cc;
+            color: #0d0a1a;
+            box-shadow: 0 0 50px #ff66cc;
+        }
+        .icon-top {
+            font-size: 3rem;
+            filter: drop-shadow(0 0 40px #ff66cc);
+            letter-spacing: 8px;
+            opacity: 0.5;
+            margin-bottom: 4px;
+        }
+        footer {
+            margin-top: 24px;
+            font-size: 0.45rem;
+            color: #4a2a5a;
+            letter-spacing: 3px;
+            border-top: 1px solid rgba(255, 102, 204, 0.05);
+            padding-top: 14px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 102, 204, 0.10);
+            border: 1px solid rgba(255, 102, 204, 0.15);
+            border-radius: 30px;
+            padding: 2px 14px;
+            font-size: 0.5rem;
+            color: #ff88dd;
+            letter-spacing: 2
+
+
+px;
+            margin-top: 4px;
+        }
+        .self-burn {
+            border-left: 3px solid #ff66cc;
+            padding-left: 12px;
+            margin: 8px 0;
+            font-style: italic;
+            color: #dd99ee;
+        }
+        .insult-box {
+            background: rgba(255, 0, 0, 0.05);
+            border: 1px solid rgba(255, 0, 0, 0.15);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin: 8px 0;
+        }
+        .insult-box p {
+            color: #ff7799;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+        .fact-box {
+            background: rgba(0, 200, 255, 0.05);
+            border: 1px solid rgba(0, 200, 255, 0.15);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin: 8px 0;
+        }
+        .fact-box p {
+            color: #88ddff;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+        .suspect-box {
+            background: rgba(255, 0, 0, 0.1);
+            border: 3px solid #ff0000;
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin: 12px 0;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.2);
+        }
+        .suspect-box h3 {
+            color: #ff0000;
+            text-shadow: 0 0 40px #ff0000;
+            font-size: 1.2rem;
+        }
+        .suspect-box p {
+            color: #ff8888;
+            font-size: 0.75rem;
+            line-height: 1.8;
+        }
+        .suspect-box .highlight-red {
+            color: #ff0000;
+            text-shadow: 0 0 20px #ff0000;
+            font-weight: 700;
+        }
+        .charge-box {
+            background: rgba(255, 0, 0, 0.08);
+            border-left: 4px solid #ff0000;
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .charge-box p {
+            color: #ff9999;
+            font-size: 0.7rem;
+            line-height: 1.6;
+        }
+        .zoophile-badge {
+            display: inline-block;
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff0000;
+            border-radius: 30px;
+            padding: 4px 18px;
+            font-size: 0.6rem;
+            color: #ff0000;
+            text-shadow: 0 0 20px #ff0000;
+            letter-spacing: 3px;
+            margin-top: 6px;
+            font-weight: 900;
+        }
+        max-width: 700px {
+            .grid-2col {
+                grid-template-columns: 1fr;
+            }
+            .menu {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .neon-btn {
+                max-width: 100%;
+            }
+            .container {
+                padding: 16px 12px;
+            }
+            h1 {
+                font-size: 1.8rem;
+                letter-spacing: 4px;
+            }
+            .furry-left, .furry-right {
+                font-size: 2.5rem;
+                opacity: 0.2;
+            }
+            .furry-left {
+                left: 2px;
+            }
+            .furry-right {
+                right: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rainbow-bar"></div>
+
+    <div class="furry-left">🐾🦊🐾</div>
+    <div class="furry-right">🐾🐺🐾</div>
+
+    <div class="container" id="app">
+        <div class="pride-flag">🏳️‍🌈🏳️‍⚧️🏳️‍🌈</div>
+        <div class="icon-top">🐾🌸</div>
+        <div class="logo">✦ SOLOMON ZONE ✦</div>
+        <h1>ЕБНУТЫЙ ЗООФИЛ Т-1000</h1>
+        <p class="subtitle">▸ Z CITY 67 — ГЛАВНЫЙ ФУРРИ-ФАНАТ И ЕБАТЕЛЬ СОБАК ◂</p>
+
+        <div id="mainMenu">
+            <div class="menu">
+                <button class="neon-btn" onclick="window.showPage('home')">🏠 ГЛАВНАЯ</button>
+                <button class="neon-btn" onclick="window.showPage('suspect')">🔍 ГЛАВНЫЙ ПОДОЗРЕВАЕМЫЙ</button>
+                <button class="neon-btn" onclick="window.showPage('facts')">📋 ФАКТЫ О СОЛОМОНЕ</button>
+                <button class="neon-btn" onclick="w
+
+
+indow.showPage('gallery')">🐾 ГАЛЕРЕЯ ФУРРИ</button>
+                <button class="neon-btn" onclick="window.showPage('contact')">📞 СВЯЗЬ</button>
+            </div>
+        </div>
+
+        <div id="page-home" class="page">
+            <h2>🏠 ДОБРО ПОЖАЛОВАТЬ НА САЙТ СОЛОМОНА</h2>
+            <div class="card">
+                <h3>🐾 О проекте</h3>
+                <p>Этот сайт посвящён <span class="role-glow">Соломону</span> — ебнутому зоофилу Т-1000, главному фанату пушистых и профессиональному ебателю собак. Здесь вы найдёте всё, что связано с его безумной жизнью.</p>
+                <div class="self-burn">«Соломон — это не просто имя, это стиль жизни. Зоофил-стиль. Жесткий стиль.»</div>
+            </div>
+            <div class="card">
+                <h3>🔥 Миссия сайта</h3>
+                <p>Рассказать правду о Соломоне, его зоофильских похождениях, 200 изнасилованиях собак и 100 летальных случаях.</p>
+            </div>
+            <button class="back-btn" onclick="window.showPage('main')">⬅ НАЗАД</button>
+        </div>
+
+        <div id="page-suspect" class="page">
+            <h2>🔍 ГЛАВНЫЙ ПОДОЗРЕВАЕМЫЙ</h2>
+            <div class="suspect-box">
+                <h3>🐾 СОЛОМОН — ЕБНУТЫЙ ЗООФИЛ Т-1000</h3>
+                <span class="zoophile-badge">🔴 ЗООФИЛ-РЕЦИДИВИСТ 🔴</span>
+                <p><strong>Возраст:</strong> 11 лет (по паспорту), но душа — вечный зоофил-маньяк</p>
+                <p><strong>Обвинения:</strong></p>
+                <div class="charge-box">
+                    <p>🔴 <span class="highlight-red">200 ИЗНАСИЛОВАНИЙ СОБАК</span> — зафиксировано Интерполом</p>
+                </div>
+                <div class="charge-box">
+                    <p>🔴 <span class="highlight-red">100 ЛЕТАЛЬНЫХ СЛУЧАЕВ</span> — собаки скончались от полученных травм</p>
+                </div>
+                <div class="charge-box">
+                    <p>🔴 <span class="highlight-red">КАКАЕТ НА УЛИЦАХ</span> — оставляет следы по всему Z City 67</p>
+                </div>
+                <div class="charge-box">
+                    <p>🔴 <span class="highlight-red">ВЫЕБАЛ НОГУ СОТРУДНИКА ФБР</span> — напал на агента во время задержания</p>
+                </div>
+                <div class="charge-box">
+                    <p>🔴 <span class="highlight-red">НАПАЛ НА ЧЕЛОВЕКА И ИЗНАСИЛОВАЛ ЕГО В ЗАД</span> — жертва госпитализирована</p>
+                </div>
+                <div class="charge-box">
+                    <p>🔴 <span class="highlight-red">ПАХНЕТ МОЧОЙ, ГОВНОМ, КОНЧОЦ, СЛЮНОЙ И СПЕРМОЙ</span> — весь в говне, его костюм пропитан</p>
+                </div>
+                <div class="charge-box">
+                    <p>🔴 <span class="highlight-red">15 ФЛАГОВ ЛГБТ</span> — носит с собой как трофеи</p>
+                </div>
+                <p><strong>Особые приметы:</strong> Весь в говне, пахнет мочой и спермой, носит флаги ЛГБТ, всегда с печеньками</p>
+                <p><strong>Статус:</strong> <span style="color: #ff0000; text-shadow: 0 0 30px #ff0000;">🔴 В АКТИВНОМ РОЗЫСКЕ (ЗООФИЛ, НАСИЛЬНИК, Т-1000)</span></p>
+            </div>
+            <div class="card">
+                <h3>📜 Подробности дела</h3>
+                <p>Соломон подозревается в 200 изнасилованиях собак, 100 летальных случаях, нападении на сотрудника ФБР, изнасиловании человека в зад. Весь в говне, пахнет мочой и спермой. Носит 15 флагов ЛГБТ как трофеи.</p>
+            </div>
+            <button class="back-btn" onclick="window.showPage('main')">⬅ НАЗАД</button>
+        </div>
+
+        <div id="page-facts" class="page">
+            <h2>📋 ФАКТЫ О СОЛОМОНЕ</h2>
+
+            <div class="fact-box">
+                <p>🐾 Факт: Соломон обожает собак больше, чем печеньки. А печеньки он любит больше жизни.</p>
+            </div>
+            <div class="fact-box">
+                <p>🌸 Факт: все зоофилы играют на Z City 67. Это их главный сервер.</p>
+            </div>
+            <div class="fact-box">
+                <p>📱 Факт: Соломон пе
+
+
+реписывается со всеми зоофилами, но когда его объявляют в розыск Интерпола за зоофилию и находят на фурри-сайте Z City 67, он отговаривается, что просто раздавал печеньки.</p>
+            </div>
+            <div class="fact-box">
+                <p>🐾 Соломон — главный зоофил мира, мечтает обнять каждого пушистого. В том числе и собак.</p>
+            </div>
+            <div class="fact-box">
+                <p>🍪 Соломон утверждает, что он не зоофил, а просто «ценитель пушистой красоты». Но мы-то знаем правду.</p>
+            </div>
+            <div class="fact-box">
+                <p>🔥 Когда Соломон играет на Z City 67, он всегда выбирает фурри-персонажа. Совпадение? Не думаем.</p>
+            </div>
+            <div class="fact-box">
+                <p>💬 Соломон: «Я не зоофил, я просто люблю печеньки и пушистых. Это разные вещи». Спойлер: это не разные вещи.</p>
+            </div>
+
+            <button class="back-btn" onclick="window.showPage('main')">⬅ НАЗАД</button>
+        </div>
+
+        <div id="page-gallery" class="page">
+            <h2>🐾 ГАЛЕРЕЯ ФУРРИ</h2>
+            <div class="grid-2col">
+                <div class="card">
+                    <h3>🐾 Лапки</h3>
+                    <p>Главный символ Соломона. Без лапок он не выходит из дома.</p>
+                </div>
+                <div class="card">
+                    <h3>🍪 Печеньки</h3>
+                    <p>Соломон и его бесконечная любовь к печенькам.</p>
+                </div>
+                <div class="card">
+                    <h3>🎮 Z City 67</h3>
+                    <p>Главная арена для зоофильских похождений Соломона.</p>
+                </div>
+                <div class="card">
+                    <h3>🐾 Зоофил-культ</h3>
+                    <p>То, из-за чего Соломон в розыске Интерпола за зоофилию.</p>
+                </div>
+            </div>
+            <button class="back-btn" onclick="window.showPage('main')">⬅ НАЗАД</button>
+        </div>
+
+        <div id="page-contact" class="page">
+            <h2>📞 СВЯЗЬ С СОЛОМОНОМ</h2>
+            <div style="text-align:center; color:#ccbbdd; font-size:0.8rem; line-height:2.4; letter-spacing:1px;">
+                <p>📧 solomon.the.zoophile@zcity67.furry</p>
+                <p>📻 частота: 69.6 FM (зоофил-волна)</p>
+                <p>🕹️ кодовое слово: «ПЕЧЕНЬКИ»</p>
+                <div style="margin-top:16px; border-top:1px solid rgba(255,102,204,0.05); padding-top:16px;">
+                    <p style="color:#ff66cc; text-shadow:0 0 20px #ff66cc; font-size:0.7rem;">Создатель сайта</p>
+                    <p style="font-size:0.7rem;">Discord: massage.shugar566</p>
+                </div>
+            </div>
+            <button class="back-btn" onclick="window.showPage('main')">⬅ НАЗАД</button>
+        </div>
+
+        <footer>
+            <p>© 1986 — SOLOMON ZONE. Только для RP-игры.</p>
+            <p style="margin-top:4px; color:#3a2a4a;">🐾🌸 АХАХАХАХА! ЗООФИЛ-УГАР НА ВЕКА! 🐾🌸</p>
+        </footer>
+    </div>
+
+    <script>
+        window.showPage = function(page) {
+            var mainMenu = document.getElementById('mainMenu');
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            mainMenu.style.display = 'none';
+            if (page === 'main') {
+                mainMenu.style.display = 'block';
+                return;
+            }
+            var target = document.getElementById('page-' + page);
+            if (target) {
+                target.classList.add('active');
+            }
+        };
+    </script>
+</body>
+</html>
+
+
+
+
